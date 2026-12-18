@@ -4,12 +4,12 @@ ESP32 four-wheel-drive robots built for Tunisian student robotics competitions (
 
 **Results:** 🥇 1st place, ISTIC Robots 2.0 (February 2025) · 🥈 2nd place, ESPRIT RAS Robots 2.0 (February 2024)
 
-**Robots:** DEAD-SHOT and LAFF3A (also called LA7NACH). Team leader: Amen Allah Bayoudh. The first 2023 test was written with Rayen ElGhozzi.
+**Robots:** DEAD-SHOT (2nd place, ESPRIT, February 2024) and LA7NACH (1st place, ISTIC, February 2025). Team leader: Amen Allah Bayoudh. The first 2023 test was written with Rayen ElGhozzi.
 
 <p align="center">
   <img src="docs/images/chassis-painted.jpg" width="32%" alt="Painted chassis">
   <img src="docs/images/deadshot-render.jpg" width="32%" alt="DEAD-SHOT render">
-  <img src="docs/images/laff3a-render.jpg" width="32%" alt="LAFF3A render">
+  <img src="docs/images/laff3a-render.jpg" width="32%" alt="Design render from the LAFF3A specification">
 </p>
 
 ## How it works
@@ -43,7 +43,7 @@ Each folder is a complete Arduino sketch. The first line of each file says what 
 | `05_speed_modes_v2_2024` | Five speed levels on L1/L2/R1/R2/triangle and soft turns (one side at half speed). |
 | `06_diagonals_and_triggers_2025` | Diagonal moves from button combinations and pivot turns proportional to the analog L2/R2 triggers. |
 | `07_ps4_speed_modes_2025` | PS4 controller version with speed presets, U-turns and serial debug messages. |
-| `08_relay_drive_2025` | Relay-based drive for a robot without PWM drivers. |
+| `08_relay_drive_2025` | LA7NACH (2025): four relays switch the motors on and off, so no speed control, but the robot is simple and tough. |
 | `tools/serial_drive_test` | Bench tool for an Arduino Uno: drive two BTS7960 drivers from the serial monitor (z/q/s/d keys), without a controller. |
 
 ### Pin map (BTS7960 versions)
@@ -66,7 +66,7 @@ Taken from `06_diagonals_and_triggers_2025`; check the `#define` lines at the to
 
 ## Hardware
 
-### Bill of materials
+### Parts list (from the planning file)
 
 | Part | Qty |
 |---|---|
@@ -78,25 +78,28 @@ Taken from `06_diagonals_and_triggers_2025`; check the `#define` lines at the to
 | LiPo 3S 11.1 V 5000 mAh 60C battery + B3 charger | 1 |
 | On/off toggle switch, 400-point breadboard, PH2.0 connectors, jumper wires | — |
 
-### Specifications
+This is the shopping list we started from. The robots as built differ in power and motor stage; see the table below.
 
-| | LAFF3A | DEAD-SHOT |
+### The robots as built
+
+| | DEAD-SHOT | LA7NACH |
 |---|---|---|
-| Size | 22 × 20 × 6 cm | — |
-| Mass | 4.2 kg | ~3 kg |
-| Drive | 4 × 300 RPM gear motors, BTS7960 | 4 × 300 RPM gear motors, 2 × BTS7960 |
-| Controller | ESP32, PS4 controller | ESP32, PS3 controller |
-| Team / budget | — | 3 people, ≤ 500 TND |
+| Built | 2023, upgraded until the 2024 competition | 2024 |
+| Result | 2nd place, RAS Robots 2.0, ESPRIT (Feb 2024) | 1st place, ISTIC Robots 2.0 (Feb 2025) |
+| Drive | 4 × 300 RPM gear motors, 2 × BTS7960 (speed control) | 4 × 300 RPM gear motors, 4 relays (on/off) |
+| Power | 3S Li-ion pack (three 1850 mAh cells) with a BMS | 4S LiPo, 5200 mAh |
+| Control | ESP32 + PS3 controller | ESP32 + PS3 controller |
+| Body | Laser-cut MDF | Laser-cut MDF |
 
-The full specification sheets (in French) are in [`hardware/specs`](hardware/specs).
+The specification sheets in [`hardware/specs`](hardware/specs) (in French) were written before the builds: DEAD-SHOT's (about 3 kg, team of 3, budget under 500 TND) and LAFF3A's, a design study (22 × 20 × 6 cm, 4.2 kg, BTS drivers, PS4 controller). The table above describes the robots as they competed.
 
 ### Files
 
 | Folder | Contents |
 |---|---|
 | `hardware/wiring` | Fritzing (`.fzz`) and Proteus 8 (`.pdsprj`) wiring diagrams: the 2023 L298 robot, DEAD-SHOT, the 2024 BTS7960 drive and the relay drive. |
-| `hardware/laser-cut` | DEAD-SHOT logo (`.dxf`) and LAFF3A parts (`.rld`, RDWorks laser-cutter file). |
-| `hardware/specs` | Specification sheets for LAFF3A and DEAD-SHOT (PDF, French). |
+| `hardware/laser-cut` | DEAD-SHOT logo (`.dxf`) and the parts from the LAFF3A design (`.rld`, RDWorks laser-cutter file). |
+| `hardware/specs` | Specification sheets for DEAD-SHOT and the LAFF3A design (PDF, French). |
 | `docs/images` | Chassis photos and 3D renders. |
 
 <p align="center">
