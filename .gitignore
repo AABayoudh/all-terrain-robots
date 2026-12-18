@@ -1,0 +1,19 @@
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.bin
+*.elf
+*.hex
+
+# Proteus backups and editor files
+*.pdsbak
+*.workspace
+Backup Of *
+*.bak
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Never commit credentials
+secrets.h
+.env
